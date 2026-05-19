@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Barbieri Linea Uomo — Bologna</title>
+<title>Barbieri linea uomo — Bologna</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7}
+:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7;--call-green:#1a5c2a;--wa-green:#25D366}
 body{font-family:'Inter',sans-serif;background:var(--light);color:var(--dark)}
 h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 #buy-banner{position:fixed;top:0;left:0;width:100%;background:#000;color:#fff;z-index:9999;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #buy-banner p{font-size:14px}
-#buy-banner a{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+#buy-banner a.stripe{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
 @media(max-width:600px){#buy-banner .dt{display:none}}
 @media(min-width:601px){#buy-banner .mob{display:none}}
-.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-unEyJYEe1PQBKRTsfB0KFTQ9IDyBXnqTLVcpA4hPUxzbCSNqSvvPZtsM7sKdw1jpXwL3mIcdWsqt_gWZz53coBB1lHEtOXKy4PiY8REGHN7vPN5NP1K9Aq5Eta6k8vTnmfE2PgYmNAjHR1OrrAH-EqGbCGFAzs58iZxfwqSEx6d-0dZj9i6Z45-3RANISzKUefHgK1CCvnJxeEbstYjjaV17FAvmyqYU97f7lsYKJfzfSHhQYOFdgjtWhNVtxB_gudjpRU8E-NMcnrHTIYgV-paBB45GfOwsf9N5i8iQ6stQyPQEsXhkOe4aU2vvG0-VkDYPnAokShmJ2bvxu8AiEOkvNA7SfbdlkHoMeicslDyKRQ1NGm_LAAzOxxsTddHwv6Dzy3ds91lPh4mx2pcIXiJUkxdgmko_9hz7p72eYVYqbQoZaUWOSGV4pX3Lcm&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
+.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-t0_moigJNCAJ4FA2YmoRKBmHYp1PyJjF9V3SH3-ybdmx1H0DnosxHfyoqW4icD5NKqgeslc2Bj7XWkGDFEvMDV8tYkrPdSiIKKnt2DOAZMjaizy95oUVBvFxdzkVcXcf8_RRydZv2ak-8nY2Q50sJuGqTKb0xxJ-K20eUFuAVpsvWkm7TaHNQuoJWLUZhbHQrkTmrY_Lmv25_4ZUwE71O7mRLxGZ5lwz22CizV6BStu3tcgOjZamY4O7oBL5kGJG2skBurVD8eQIJqlQ029Z13iH_fBgfil7TpJBhI21JxrgkBQzPoekp87UzS_n8JEfzFxzbqR9Q5itx0yVMUnaPXazFzHbuSxNSahePDO_jjuuozkpG9rk5p9YrKONUTWAKSGDQA6rP_G4ddjV4JmVYFmHJN2OknlEQEcVJ7G5SjdfojAoVyxHZfSX78SKHA&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
 .hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.48)}
 .hero-c{position:relative;z-index:1;color:#fff;padding:0 20px}
 .hero-c h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:300;letter-spacing:.04em}
@@ -49,17 +49,14 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .gallery img{width:100%;height:200px;object-fit:cover}
-/* RECENSIONI GOOGLE STYLE */
 .recensioni{background:var(--light);padding:72px 5%}
 .rec-inner{max-width:1100px;margin:0 auto}
 .rec-top{display:flex;align-items:flex-start;gap:40px;margin-bottom:40px;flex-wrap:wrap}
-.rec-score{min-width:160px}
 .rec-score .big-num{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;line-height:1;color:var(--dark)}
 .rec-score .big-stars{font-size:1.4rem;color:#f59e0b;margin:4px 0}
 .rec-score .rec-count{font-size:.85rem;color:#666}
-.rec-score .rec-divider{width:1px;background:#ddd;height:80px;margin:0 20px;align-self:center}
+.rec-divider{width:1px;background:#ddd;height:80px;margin:0 20px;align-self:center}
 .rec-title h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2}
-.rec-carousel{position:relative}
 .rec-track{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:700px){.rec-track{grid-template-columns:1fr}}
 .rev-card{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:24px;position:relative;box-shadow:0 1px 6px rgba(0,0,0,.06)}
@@ -90,7 +87,12 @@ details p{color:#555;line-height:1.7;margin-top:12px;font-size:.92rem}
 .contatti a{color:var(--purple);text-decoration:none}
 footer{background:#111;color:#666;text-align:center;padding:22px;font-size:.78rem}
 footer a{color:#888;cursor:pointer}
-.wa{position:fixed;bottom:22px;right:22px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:8888}
+/* STICKY BUTTONS */
+.sticky-btn{position:fixed;bottom:22px;right:22px;width:auto;min-width:54px;height:54px;border-radius:28px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:8888;color:#fff;transition:transform .2s}
+.sticky-btn:hover{transform:scale(1.05)}
+.sticky-btn span{white-space:nowrap}
+.sticky-call{background:var(--call-green)}
+.sticky-wa{background:var(--wa-green)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#fff;padding:36px;max-width:580px;width:90%;max-height:80vh;overflow-y:auto;border-radius:3px}
@@ -103,14 +105,14 @@ footer a{color:#888;cursor:pointer}
 <div id="buy-banner">
   <p class="dt">Ti piace questo sito? Il tuo potrebbe essere identico — online in 5 giorni per €99</p>
   <p class="mob">Vuoi un sito così? €99</p>
-  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank">Inizia ora →</a>
+  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank" class="stripe">Inizia ora →</a>
 </div>
 <section class="hero">
   <div class="hero-c">
-    <h1>Barbieri Linea Uomo</h1>
+    <h1>Barbieri linea uomo</h1>
     <p>Via Ermanno Galeotti, 2a · Bologna</p>
     <div class="stars">★★★★★ 5 · 1 recensioni Google</div>
-    <a href="#" class="cta" target="_blank">Prenota su WhatsApp</a>
+    
   </div>
 </section>
 <div class="numeri">
@@ -134,9 +136,9 @@ footer a{color:#888;cursor:pointer}
 <section class="about">
   <div class="about-in">
     <div class="about-imgs">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-unEyJYEe1PQBKRTsfB0KFTQ9IDyBXnqTLVcpA4hPUxzbCSNqSvvPZtsM7sKdw1jpXwL3mIcdWsqt_gWZz53coBB1lHEtOXKy4PiY8REGHN7vPN5NP1K9Aq5Eta6k8vTnmfE2PgYmNAjHR1OrrAH-EqGbCGFAzs58iZxfwqSEx6d-0dZj9i6Z45-3RANISzKUefHgK1CCvnJxeEbstYjjaV17FAvmyqYU97f7lsYKJfzfSHhQYOFdgjtWhNVtxB_gudjpRU8E-NMcnrHTIYgV-paBB45GfOwsf9N5i8iQ6stQyPQEsXhkOe4aU2vvG0-VkDYPnAokShmJ2bvxu8AiEOkvNA7SfbdlkHoMeicslDyKRQ1NGm_LAAzOxxsTddHwv6Dzy3ds91lPh4mx2pcIXiJUkxdgmko_9hz7p72eYVYqbQoZaUWOSGV4pX3Lcm&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-sb1u6b1Bw45jjSQ4k_OaJoybtDuwXHsFhouaL2UOE-WQ3gp6iQ4Jf-rEJ3ZiHpgkTpJqSj_Pdiy-P4AyhfqcL5TDYEVOIK4OUr3N72_7DaQicGp8Fs0aAgGZ8WFebsE7vUN5sNfFDMK3tj06VvfjwUlNBSkm4D7FtKBxBcB6zKwMvYsmiS65TDcLH0wfkOlicli2pymQQBGfuLXBco00FdLtPtVamqtjLmvlAuYmuHyJbJx40tZaxBrDW3nXqqonUYfZnPsV8zivY6ChXoFLJgFaUB-hbCjdpMNkn8qIqEVABIghvPcuXo5PRH-OuVxX0umMSM5v4heQ3TsMsJqaVedEC9esbcbUVo569xeX1o5v-WtNQ9xzvZJrJ2iQnT3iy-Ah1KcUaUJaxzfbmTKOaepjGDyg70Q4xd6YYML2OylIzBO1KvtZQwmZ80o_vq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-u_hhbm_v1RjtM_AhN039tc6QI_GrNlmnFVTgtVLmUdUiNOxy_jkx8syrdBG3hX8dHADFtL9aLvGWqQmGhdgQ7UECvnpR3DP2SpkoLPh7FX9DrK1dTBVtGQFYC1Og_MDgTxV3xOB_UMWjwHvzSFtVD3vVIu1U8EJRWXCOpdrxv5-OqXiAUJhMDjePvb31tywUx1EdGVnXBK-Gm8cUoN2Kv5Z-DdoS8p2RfM1G2u9bcx_0MTDObh8_uzKUV9xSx9ofQQImxwZ_WnKl13SxlfiADqjX2BtVteW9uwJnkdgxOlsHYqALUeyGQiuvcD-hfwVkOL3qYhEoDs32AcQMoJKHdz_CXADm_F4L1L8jSmbLkfn087rMCq1xhJXTmyNfsQe6c4OeV_yhlQcCNi09TcZLFqkltTdSF-qxKHY5NOpTmXMWWtdKtD7giJmm0ML1Pq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-t0_moigJNCAJ4FA2YmoRKBmHYp1PyJjF9V3SH3-ybdmx1H0DnosxHfyoqW4icD5NKqgeslc2Bj7XWkGDFEvMDV8tYkrPdSiIKKnt2DOAZMjaizy95oUVBvFxdzkVcXcf8_RRydZv2ak-8nY2Q50sJuGqTKb0xxJ-K20eUFuAVpsvWkm7TaHNQuoJWLUZhbHQrkTmrY_Lmv25_4ZUwE71O7mRLxGZ5lwz22CizV6BStu3tcgOjZamY4O7oBL5kGJG2skBurVD8eQIJqlQ029Z13iH_fBgfil7TpJBhI21JxrgkBQzPoekp87UzS_n8JEfzFxzbqR9Q5itx0yVMUnaPXazFzHbuSxNSahePDO_jjuuozkpG9rk5p9YrKONUTWAKSGDQA6rP_G4ddjV4JmVYFmHJN2OknlEQEcVJ7G5SjdfojAoVyxHZfSX78SKHA&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-ttxq_GSvqMFnA9ZURPDDLErQT5iu9dFZDuAJwRjtVhUaDh1XUknkWAv4HBoevaWLo4XWRDx_SiOEfpyD9A937MNex_tC1o6ZChOnnQzZ1a-SwaZBFu3ZwzdLOuMCd63nVlHmTZi_65BC4lLOFf_i2CCkIKs1VvK8WOXX0cf7Rp8JTBXNwRFRJvy48Pg9IQyJyaIguIp3f7988jMHRALq26kqvUCXwCtLRMxxcQmKKY2X_6A9JPhnRZljZ6z15V_2eVcU7zh-tI_lBKFtNSCvrLFtId0MVL8cmwvzRMDeIKkYdimzoe88aI05x9Ai_bBw7aL4ySpMzBZUJ4j7NiQSQin3AGdNf1_JpXv4fCPvi37hr_piGRxI7KcMbKTL3JGAffeJW9RZCHrU8c_mpUMeW9LOlyQTqnnl0EBYyH_GjANHyzY50MSd8H6zk86mpq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-u_b-JL0txS0B5zvJbrERmMz-YXI2PmXihiVw87QWzGSnDQCNyri7RuTBbTfS40PLz_OQlFtitf0P-dG_hTSOoV5xIqd6uQ93J2u2M_4rZy0VgGXNVIqETrmzwpF31TFYXyZJR_6oPOxCu_ijaScOYbi9a9QTc8JfIvSMC1gKnI_ROhjpuQtih9kVMnPr2dWWCdsaSrrF3FzC5Dicl78O3I2Xy29pM0XuSO3-GfHBNil3VyDVu5iuYsqVN3A2dJRrInhYSRqA040Cl-eMcSTemL4mSdUYXR3Zh6ON7mtpRtyA5o8IMFUZFW3DWaV_CrkqWzOtDWcVqVkzuC6Rvmha5FQ9iBYlGbmUCNmxhw7G4FspzB9xoMHSTeaBao44CLhp_wQfUls7VMODWqVrteV8eB4A5K0OuJsDztwh9RRrtgoXReuFOZXOQfa5n3FeDZ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
     </div>
     <div class="about-t">
       <h2>Chi Siamo</h2>
@@ -146,9 +148,7 @@ footer a{color:#888;cursor:pointer}
     </div>
   </div>
 </section>
-<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-sb1u6b1Bw45jjSQ4k_OaJoybtDuwXHsFhouaL2UOE-WQ3gp6iQ4Jf-rEJ3ZiHpgkTpJqSj_Pdiy-P4AyhfqcL5TDYEVOIK4OUr3N72_7DaQicGp8Fs0aAgGZ8WFebsE7vUN5sNfFDMK3tj06VvfjwUlNBSkm4D7FtKBxBcB6zKwMvYsmiS65TDcLH0wfkOlicli2pymQQBGfuLXBco00FdLtPtVamqtjLmvlAuYmuHyJbJx40tZaxBrDW3nXqqonUYfZnPsV8zivY6ChXoFLJgFaUB-hbCjdpMNkn8qIqEVABIghvPcuXo5PRH-OuVxX0umMSM5v4heQ3TsMsJqaVedEC9esbcbUVo569xeX1o5v-WtNQ9xzvZJrJ2iQnT3iy-Ah1KcUaUJaxzfbmTKOaepjGDyg70Q4xd6YYML2OylIzBO1KvtZQwmZ80o_vq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-u_hhbm_v1RjtM_AhN039tc6QI_GrNlmnFVTgtVLmUdUiNOxy_jkx8syrdBG3hX8dHADFtL9aLvGWqQmGhdgQ7UECvnpR3DP2SpkoLPh7FX9DrK1dTBVtGQFYC1Og_MDgTxV3xOB_UMWjwHvzSFtVD3vVIu1U8EJRWXCOpdrxv5-OqXiAUJhMDjePvb31tywUx1EdGVnXBK-Gm8cUoN2Kv5Z-DdoS8p2RfM1G2u9bcx_0MTDObh8_uzKUV9xSx9ofQQImxwZ_WnKl13SxlfiADqjX2BtVteW9uwJnkdgxOlsHYqALUeyGQiuvcD-hfwVkOL3qYhEoDs32AcQMoJKHdz_CXADm_F4L1L8jSmbLkfn087rMCq1xhJXTmyNfsQe6c4OeV_yhlQcCNi09TcZLFqkltTdSF-qxKHY5NOpTmXMWWtdKtD7giJmm0ML1Pq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
-
-<!-- RECENSIONI GOOGLE STYLE -->
+<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-ttxq_GSvqMFnA9ZURPDDLErQT5iu9dFZDuAJwRjtVhUaDh1XUknkWAv4HBoevaWLo4XWRDx_SiOEfpyD9A937MNex_tC1o6ZChOnnQzZ1a-SwaZBFu3ZwzdLOuMCd63nVlHmTZi_65BC4lLOFf_i2CCkIKs1VvK8WOXX0cf7Rp8JTBXNwRFRJvy48Pg9IQyJyaIguIp3f7988jMHRALq26kqvUCXwCtLRMxxcQmKKY2X_6A9JPhnRZljZ6z15V_2eVcU7zh-tI_lBKFtNSCvrLFtId0MVL8cmwvzRMDeIKkYdimzoe88aI05x9Ai_bBw7aL4ySpMzBZUJ4j7NiQSQin3AGdNf1_JpXv4fCPvi37hr_piGRxI7KcMbKTL3JGAffeJW9RZCHrU8c_mpUMeW9LOlyQTqnnl0EBYyH_GjANHyzY50MSd8H6zk86mpq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-u_b-JL0txS0B5zvJbrERmMz-YXI2PmXihiVw87QWzGSnDQCNyri7RuTBbTfS40PLz_OQlFtitf0P-dG_hTSOoV5xIqd6uQ93J2u2M_4rZy0VgGXNVIqETrmzwpF31TFYXyZJR_6oPOxCu_ijaScOYbi9a9QTc8JfIvSMC1gKnI_ROhjpuQtih9kVMnPr2dWWCdsaSrrF3FzC5Dicl78O3I2Xy29pM0XuSO3-GfHBNil3VyDVu5iuYsqVN3A2dJRrInhYSRqA040Cl-eMcSTemL4mSdUYXR3Zh6ON7mtpRtyA5o8IMFUZFW3DWaV_CrkqWzOtDWcVqVkzuC6Rvmha5FQ9iBYlGbmUCNmxhw7G4FspzB9xoMHSTeaBao44CLhp_wQfUls7VMODWqVrteV8eB4A5K0OuJsDztwh9RRrtgoXReuFOZXOQfa5n3FeDZ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
 <section class="recensioni">
   <div class="rec-inner">
     <div class="rec-top">
@@ -157,29 +157,29 @@ footer a{color:#888;cursor:pointer}
         <div class="big-stars">★★★★★</div>
         <div class="rec-count">1 recensioni Google</div>
       </div>
-      <div class="rec-score rec-divider"></div>
+      <div class="rec-divider"></div>
       <div class="rec-title"><h2>Cosa dicono<br>i nostri clienti</h2></div>
     </div>
-    <div class="rec-carousel">
-      <div class="rec-track" id="rec-track">
-        
-        <div class="rev-card"><div class="rev-header"><div style="width:44px;height:44px;border-radius:50%;background:#c084fc;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;flex-shrink:0">G</div><div class="rev-meta"><div class="rev-name">Giulia M.</div><div class="rev-when">un anno fa</div></div></div><div class="rev-stars">★★★★★</div><p class="rev-text">"Professionalità e gentilezza, risultati sempre perfetti."</p><div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div></div>
-      </div>
-      <div class="rec-nav">
-        <button onclick="slide(-1)" aria-label="Precedente">←</button>
-        <button onclick="slide(1)" aria-label="Successivo">→</button>
-      </div>
+    <div class="rec-track" id="rec-track"><div class="rev-card">
+  <div class="rev-header"><div style="width:44px;height:44px;border-radius:50%;background:#c084fc;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;flex-shrink:0">G</div>
+  <div class="rev-meta"><div class="rev-name">Cliente soddisfatto</div><div class="rev-when">recentemente</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Professionalità e gentilezza, risultati sempre perfetti."</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div></div>
+    <div class="rec-nav">
+      <button onclick="slide(-1)">←</button>
+      <button onclick="slide(1)">→</button>
     </div>
   </div>
 </section>
 <script>
-var allCards=document.querySelectorAll('.rev-card'),idx=0,perPage=window.innerWidth<700?1:2;
-function show(){allCards.forEach(function(c,i){c.style.display=(i>=idx&&i<idx+perPage)?'block':'none'})}
-function slide(d){idx=Math.max(0,Math.min(idx+d,allCards.length-perPage));show()}
+var cards=document.querySelectorAll('.rev-card'),idx=0,pp=window.innerWidth<700?1:2;
+function show(){cards.forEach(function(c,i){c.style.display=(i>=idx&&i<idx+pp)?'block':'none'})}
+function slide(d){idx=Math.max(0,Math.min(idx+d,cards.length-pp));show()}
 show();
-window.addEventListener('resize',function(){perPage=window.innerWidth<700?1:2;show()});
+window.addEventListener('resize',function(){pp=window.innerWidth<700?1:2;show()});
 </script>
-
 <section class="orari">
   <h2 class="sec-t">Orari di Apertura</h2>
   <table>
@@ -195,36 +195,35 @@ window.addEventListener('resize',function(){perPage=window.innerWidth<700?1:2;sh
 <section class="faq">
   <div class="faq-in">
     <h2 class="sec-t">Domande Frequenti</h2>
-    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare per garantire la disponibilità. Accettiamo anche clienti senza appuntamento quando possibile.</p></details>
-    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede in media 2-3 ore. Per meches o balayage, prevedere 3-4 ore.</p></details>
-    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo colorazioni tradizionali e alternative senza ammoniaca per capelli sensibili.</p></details>
-    <details><summary>Fate acconciature per matrimoni?</summary><p>Assolutamente sì! Servizio completo per sposa con prova acconciatura inclusa.</p></details>
-    <details><summary>Quali metodi di pagamento accettate?</summary><p>Contanti, carte di credito/debito e pagamenti digitali (Apple Pay, Google Pay).</p></details>
+    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare. Accettiamo anche senza appuntamento quando possibile.</p></details>
+    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede 2-3 ore. Per meches o balayage, 3-4 ore.</p></details>
+    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo colorazioni tradizionali e alternative senza ammoniaca.</p></details>
+    <details><summary>Fate acconciature per matrimoni?</summary><p>Sì! Servizio completo per sposa con prova inclusa.</p></details>
+    <details><summary>Quali metodi di pagamento accettate?</summary><p>Contanti, carte e pagamenti digitali (Apple Pay, Google Pay).</p></details>
   </div>
 </section>
 <div id="map"></div>
 <script>
 var map=L.map('map').setView([44.5032119,11.3642906],15);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-L.marker([44.5032119,11.3642906]).addTo(map).bindPopup('<b>Barbieri Linea Uomo</b><br>Via Ermanno Galeotti, 2a').openPopup();
+L.marker([44.5032119,11.3642906]).addTo(map).bindPopup('<b>Barbieri linea uomo</b><br>Via Ermanno Galeotti, 2a').openPopup();
 </script>
 <section class="contatti">
   <h2>Contattaci</h2>
   <p style="margin-top:14px">Via Ermanno Galeotti, 2a, 40127 Bologna</p>
   
-  
 </section>
 <footer>
-  <p>© 2025 Barbieri Linea Uomo · Via Ermanno Galeotti, 2a, 40127 Bologna · <a onclick="document.getElementById('pm').classList.add('open')">Privacy Policy</a></p>
+  <p>© 2025 Barbieri linea uomo · Via Ermanno Galeotti, 2a, 40127 Bologna · <a onclick="document.getElementById('pm').classList.add('open')">Privacy Policy</a></p>
 </footer>
 <div id="pm" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal-box">
     <button class="modal-close" onclick="document.getElementById('pm').classList.remove('open')">Chiudi</button>
     <h3>Privacy Policy</h3>
     <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking.</p>
-    <p>Titolare: Barbieri Linea Uomo, Via Ermanno Galeotti, 2a, 40127 Bologna.</p>
+    <p>Titolare: Barbieri linea uomo, Via Ermanno Galeotti, 2a, 40127 Bologna.</p>
     <p>Ultimo aggiornamento: maggio 2025.</p>
   </div>
 </div>
-<a href="#" class="wa" target="_blank">&#x1F4AC;</a>
+
 </body></html>
